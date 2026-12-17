@@ -13,8 +13,9 @@ schema a model reads and the check the service applies cannot drift apart.
 
 from .errors import invalid
 from .tool_specs import TOOL_SPECS
-from .tools_reads import get_progress, get_roadmap, list_sessions, list_students
+from .tools_actions import escalate_to_coach, log_feedback, reschedule_session
 from .tools_faqs import search_faqs
+from .tools_reads import get_progress, get_roadmap, list_sessions, list_students
 
 _HANDLERS = {
     "list_students": list_students,
@@ -22,6 +23,9 @@ _HANDLERS = {
     "list_sessions": list_sessions,
     "get_progress": get_progress,
     "search_faqs": search_faqs,
+    "reschedule_session": reschedule_session,
+    "escalate_to_coach": escalate_to_coach,
+    "log_feedback": log_feedback,
 }
 
 _SPEC_BY_NAME = {spec["name"]: spec for spec in TOOL_SPECS}

@@ -11,7 +11,7 @@ STUDENT_ID = {
 }
 
 TOOL_SPECS = [
-{
+    {
         "name": "list_students",
         "description": (
             "List the students this caller is allowed to act for. Call this first when you do not "
@@ -33,7 +33,7 @@ TOOL_SPECS = [
             "additionalProperties": False,
         },
     },
-{
+    {
         "name": "get_roadmap",
         "description": (
             "Return a student's goals for the year and the milestones under each, with a status "
@@ -50,7 +50,7 @@ TOOL_SPECS = [
             "additionalProperties": False,
         },
     },
-{
+    {
         "name": "list_sessions",
         "description": (
             "Return a student's mentor sessions, earliest first. status='upcoming' gives sessions "
@@ -76,7 +76,7 @@ TOOL_SPECS = [
             "additionalProperties": False,
         },
     },
-{
+    {
         "name": "get_progress",
         "description": (
             "Return dated progress entries for a student, earliest first. from and to are inclusive "
@@ -96,7 +96,7 @@ TOOL_SPECS = [
             "additionalProperties": False,
         },
     },
-{
+    {
         "name": "search_faqs",
         "description": (
             "Search the programme FAQs, best match first. Use this for policy and how-it-works "
@@ -114,6 +114,70 @@ TOOL_SPECS = [
                 "query": {"type": "string", "description": "The caller's question, in their words."}
             },
             "required": ["query"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "reschedule_session",
+        "description": (
+            "Move one session to a new time. new_datetime must be ISO 8601 with an offset, e.g. "
+            "2026-12-28T17:30:00+05:30; a time with no offset is read as IST. The change takes effect "
+            "immediately, and list_sessions will show the new time. It is refused when the session "
+            "has already started, when it was cancelled, when the new time is in the past, when it is "
+            "less than 12 hours away, when the student has already rescheduled 3 sessions this month, "
+            "or when the student already has another session then. Read the error message: it says "
+            "which of these it was and, where there is one, the earliest time that would work."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "session_id": {"type": "string", "description": "A session id from list_sessions, e.g. S005."},
+                "new_datetime": {
+                    "type": "string",
+                    "description": "The new start, ISO 8601 with an offset, e.g. 2026-12-28T17:30:00+05:30.",
+                },
+            },
+            "required": ["session_id", "new_datetime"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "escalate_to_coach",
+        "description": (
+            "Create a task for the student's coach. Use this when the request needs a person to "
+            "act: a mentor change, a timetable clash, a wellbeing concern, a billing question, "
+            "anything you have no tool for. reason is a short label for the coach, such as "
+            "mentor_change, timetable, wellbeing, billing or other. summary is one or two sentences "
+            "the coach will read, so write it for them, including anything the caller said that "
+            "matters. Nothing is sent to the family by this tool; tell the caller the coach will "
+            "pick it up."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "student_id": STUDENT_ID,
+                "reason": {"type": "string", "description": "Short label, e.g. mentor_change."},
+                "summary": {"type": "string", "description": "One or two sentences for the coach."},
+            },
+            "required": ["student_id", "reason", "summary"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "log_feedback",
+        "description": (
+            "Record feedback or a complaint about the programme. Use this when the caller wants "
+            "something noted rather than answered. text is what they said, in their own words, "
+            "without your commentary. Logging feedback does not notify anyone and does not create a "
+            "task: if the caller wants a reply, escalate_to_coach as well."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "student_id": STUDENT_ID,
+                "text": {"type": "string", "description": "What the caller said, in their words."},
+            },
+            "required": ["student_id", "text"],
             "additionalProperties": False,
         },
     },
