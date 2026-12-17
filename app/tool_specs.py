@@ -96,6 +96,27 @@ TOOL_SPECS = [
             "additionalProperties": False,
         },
     },
+{
+        "name": "search_faqs",
+        "description": (
+            "Search the programme FAQs, best match first. Use this for policy and how-it-works "
+            "questions: rescheduling notice, refunds, payments, sibling discount, workshops, "
+            "holidays, pausing the programme, changing a mentor. Each result has the current answer "
+            "and the date it was last updated. Where a question has been answered twice, only the "
+            "newer answer is returned, so quote it as the current policy. Entries written for staff "
+            "only are never returned to a teen or a parent. An empty result means no entry covers "
+            "the question: say you do not know and offer to escalate, rather than answering from "
+            "general knowledge."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "The caller's question, in their words."}
+            },
+            "required": ["query"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 ERROR_CODES = {

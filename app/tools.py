@@ -14,12 +14,14 @@ schema a model reads and the check the service applies cannot drift apart.
 from .errors import invalid
 from .tool_specs import TOOL_SPECS
 from .tools_reads import get_progress, get_roadmap, list_sessions, list_students
+from .tools_faqs import search_faqs
 
 _HANDLERS = {
     "list_students": list_students,
     "get_roadmap": get_roadmap,
     "list_sessions": list_sessions,
     "get_progress": get_progress,
+    "search_faqs": search_faqs,
 }
 
 _SPEC_BY_NAME = {spec["name"]: spec for spec in TOOL_SPECS}
