@@ -5,7 +5,7 @@ Eight tools over HTTP. Python 3, standard library only, no UI.
 ```
 python3 server.py                              # http://localhost:8000
 python3 -m unittest discover -s tests -t .     # 117 tests, ~10 seconds
-./demo.sh                                      # a scripted session, printed
+bash demo.sh                                   # a scripted session, printed
 ```
 
 `GET /tools` serves the tool list a model reads before choosing one. `POST /reset`
